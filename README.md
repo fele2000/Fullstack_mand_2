@@ -2,6 +2,13 @@
 
 Fullstack auth-system med Svelte på frontend og Node.js/Express på backend. Projektet er en MTG Commander-side, hvor man kan oprette en bruger, logge ind og se beskyttede sider.
 
+## Disclaimer
+
+Der er massere af tomme filer i projektet, selvom det går imod clean code.
+Projektet er heller ikke anset for at være fuldstændig færdigt, da jeg
+formodentlig kan tage det videre til eksamensprojektet og rent faktisk
+fylde resten ud. Det er ment som placeholder og er subject to change.
+
 ## Funktioner
 
 - **Signup** med hashet password (bcrypt) og velkomstmail (Nodemailer + Ethereal)
