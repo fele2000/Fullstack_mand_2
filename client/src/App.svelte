@@ -1,4 +1,8 @@
 <script>
+  import { Toaster } from "svelte-sonner";
+  import { onMount } from "svelte";
+  import { user } from "./stores/userStore.js";
+  import { fetchGet } from "./util/api.js";
   import { Router, Route } from "svelte-routing";
   import CardDetails from "./pages/CardDetails/CardDetails.svelte";
   import CommanderOfTheDay from "./pages/CommanderOfTheDay/CommanderOfTheDay.svelte";
@@ -9,14 +13,24 @@
   import TopCommanders from "./pages/TopCommanders/TopCommanders.svelte";
   import Header from "./components/Header/Header.svelte";
   import Footer from "./components/Footer/Footer.svelte";
+  import PrivateRoute from "./components/PrivateRoute/PrivateRoute.svelte";
+  import SignUp from "./pages/SignUp/SignUp.svelte";
+
+  onMount(async () => {
+    const result = await fetchGet("/api/auth/me");
+    user.set(result.data);
+  });
 </script>
+
+<Toaster position="top-right" richColors />
 
 <Router>
   <Header />
   <main>
     <Route path="/"><Home /></Route>
     <Route path="/login"><Login /></Route>
-    <Route path="/favorites"><Favorites /></Route>
+    <Route path="/signup"><SignUp /></Route>
+    <Route path="/favorites"><PrivateRoute><Favorites /></PrivateRoute></Route>
     <Route path="/cards"><TopCards /></Route>
     <Route path="/cards/:slug"><CardDetails /></Route>
     <Route path="/commanders"><TopCommanders /></Route>
