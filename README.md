@@ -1,4 +1,4 @@
-# Mandatory II – Fullstack Auth
+# Mandatory II - Fullstack Auth
 
 Fullstack auth-system med Svelte på frontend og Node.js/Express på backend. Projektet er en MTG Commander-side, hvor man kan oprette en bruger, logge ind og se beskyttede sider.
 
@@ -6,7 +6,7 @@ Fullstack auth-system med Svelte på frontend og Node.js/Express på backend. Pr
 
 - **Signup** med hashet password (bcrypt) og velkomstmail (Nodemailer + Ethereal)
 - **Login/logout** med sessions (express-session)
-- **Authorization i backend:** `isAuthenticated`-middleware beskytter `/api/favorites`
+- **Authorization i backend:** `isAuthenticated` middleware som beskytter `/api/favorites`
 - **Authorization i frontend:** `PrivateRoute` sender brugere, der ikke er logget ind, til `/login`
 - **Notifikationer** med svelte-sonner ved login, logout, signup og fejl
 
